@@ -1,0 +1,328 @@
+/* ==========================================================================
+   ENTORNO DE ESCRITORIO, MENUBAR, ESPACIOS DE ICONOS Y DOCK
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  user-select: none;
+}
+
+/* Barra superior estilo Classic Mac OS */
+.mac-menubar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(235, 237, 242, 0.88));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(90, 105, 125, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 12px;
+  z-index: 900;
+}
+
+.menubar-left, .menubar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mac-apple-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  object-fit: contain;
+}
+
+.status-volume-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.menu-item {
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+
+.menu-item:hover, .menu-item.active {
+  background: rgba(137, 196, 244, 0.35);
+  font-weight: 700;
+}
+
+.status-pill {
+  background: #ffffff;
+  border: 1px solid #b8c4d4;
+  border-radius: 10px;
+  padding: 1px 8px;
+  font-size: 11px;
+}
+
+.status-clock {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lienzo principal del escritorio */
+.desktop-canvas {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding-top: 26px;
+  overflow: hidden;
+}
+
+.desktop-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.desktop-canvas::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(246, 224, 142, 0.34) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(246, 224, 142, 0.30) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(246, 224, 142, 0.38) 1px, transparent 1.8px);
+  background-size: 120px 150px, 180px 220px, 230px 190px;
+  background-position: 0 0, 0 0, 0 0;
+  animation: soft-particle-drift 42s linear infinite;
+}
+
+@keyframes soft-particle-drift {
+  to {
+    background-position: 120px 150px, 180px 220px, 230px 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-canvas::before {
+    animation: none;
+  }
+}
+
+.desktop-icons {
+  position: absolute;
+  top: 46px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 5;
+}
+
+.desktop-icon {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 84px;
+  cursor: pointer;
+  padding: 6px 4px;
+  border-radius: 8px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+.desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.desktop-icon:active {
+  transform: scale(0.95);
+}
+
+.icon-art {
+  display: block;
+  width: 48px;
+  height: 44px;
+}
+
+.icon-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.decor-layer {
+  position: absolute;
+  inset: 26px 0 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.desktop-sticker {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.desktop-sticker-one {
+  top: 184px;
+  right: 24px;
+}
+
+.desktop-sticker-two {
+  top: 455px;
+  right: 28px;
+}
+
+.desktop-sticker-three {
+  bottom: 124px;
+  left: 14%;
+}
+
+.desktop-text-bubble {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 10px;
+  border: 1px solid rgba(112, 118, 124, 0.32);
+  border-radius: 12px 12px 12px 5px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 3px 8px rgba(55, 62, 70, 0.09);
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.desktop-text-bubble::after {
+  position: absolute;
+  bottom: -4px;
+  left: 12px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid rgba(112, 118, 124, 0.32);
+  border-bottom: 1px solid rgba(112, 118, 124, 0.32);
+  background: rgba(255, 255, 255, 0.84);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.desktop-text-bubble.bubble-tail-right::after {
+  right: 12px;
+  left: auto;
+}
+
+.desktop-bubble-one {
+  top: 82px;
+  left: 53%;
+}
+
+.desktop-bubble-two {
+  top: 265px;
+  right: 20px;
+}
+
+.desktop-bubble-three {
+  bottom: 245px;
+  left: 54%;
+}
+
+.desktop-bubble-four {
+  right: 18%;
+  bottom: 130px;
+}
+
+.desktop-bubble-five {
+  top: 560px;
+  left: 16%;
+}
+
+.icon-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-align: center;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   DOCK INFERIOR ESTILO MAC OS X (Ref. 3)
+   ========================================================================== */
+.mac-dock-container {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 850;
+}
+
+.mac-dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(30, 41, 59, 0.2);
+}
+
+.dock-item {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock-item:hover {
+  transform: translateY(-7px) scale(1.14);
+}
+
+.dock-separator {
+  width: 1px;
+  height: 28px;
+  background: rgba(71, 85, 105, 0.35);
+}
+
+.dock-icon {
+  display: block;
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: #70777c;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

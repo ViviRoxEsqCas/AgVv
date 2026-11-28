@@ -1,0 +1,220 @@
+/* ==========================================================================
+   VENTANA DE CHAT KAWAII + GLOBOS RETRO (REFERENCIAS 2 Y 6)
+   ========================================================================== */
+.window-chat {
+  width: 345px;
+}
+
+/* Cabecera estilo Ref. 6 */
+.chat-kawaii-header {
+  background: #ffffff;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Fondo con lunares grises sutiles (Ref. 6) */
+.chat-messages-area {
+  height: 280px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  background-color: var(--chat-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mac-window.is-maximized .chat-messages-area {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+.chat-date-pill {
+  align-self: center;
+  background: #ffffff;
+  border: 1px solid #d4d4d8;
+  border-radius: 6px;
+  padding: 1px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Fila de mensaje con avatar + globo + hora */
+.chat-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  animation: msgPopIn 0.22s ease;
+}
+
+.chat-row.is-me {
+  flex-direction: row-reverse;
+}
+
+@keyframes msgPopIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-avatar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.chat-avatar-slot {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid rgba(112, 118, 124, 0.38);
+  border-radius: 7px;
+  background-color: #f3f2f4;
+  object-fit: cover;
+}
+
+.chat-timestamp {
+  font-size: 8.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Globo estilo Ref. 6 con toque pixel-shadow inspirado en Ref. 2 */
+.chat-bubble {
+  position: relative;
+  background: var(--chat-bubble-bg);
+  border: 1.5px solid var(--chat-bubble-border);
+  border-radius: 16px;
+  padding: 7px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  max-width: 215px;
+  box-shadow: 0 2px 0 rgba(142, 140, 160, 0.35);
+  word-wrap: break-word;
+}
+
+/* Comillas pixel sutiles inspiradas en Ref. 2 */
+.chat-row.is-me .chat-bubble {
+  background: #fff8fc;
+  border-color: #c084a1;
+}
+
+/* Tarjeta de canción compartida dentro del chat */
+.shared-song-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 100%);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 6px 9px;
+  max-width: 225px;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.shared-song-card:hover {
+  transform: scale(1.02);
+  border-color: #ec4899;
+}
+
+.shared-song-cover {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  object-fit: cover;
+}
+
+.shared-song-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.shared-song-badge {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #8a737c;
+  text-transform: uppercase;
+}
+
+.shared-song-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shared-song-artist {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+/* Barra inferior de envío (Ref. 6) */
+.chat-input-bar {
+  background: #ffffff;
+  border-top: 1px solid #e4e4e7;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-input-bar input {
+  flex: 1;
+  background: #f1f0f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.chat-input-bar input:focus {
+  border-color: #f472b6;
+  background: #ffffff;
+}
+
+.share-song-btn, .send-bow-btn {
+  background: #fdf2f8;
+  border: 1px solid #f9a8d4;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.chat-control-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.share-song-btn:hover, .send-bow-btn:hover {
+  transform: scale(1.1);
+  background-color: #fce7f3;
+}

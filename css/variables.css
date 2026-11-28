@@ -1,0 +1,49 @@
+/* ==========================================================================
+   VARIABLES GLOBALES & PALETA Y2K / CLASSIC MAC OS
+   ========================================================================== */
+:root {
+  /* Paleta base */
+  --bg-sky-top: #b8d8f0;
+  --bg-sky-mid: #dcebf7;
+  --bg-meadow: #7c9a5e;
+  --bg-meadow-dark: #5e7845;
+
+  /* Superficies retro Mac */
+  --mac-window-bg: #f6f5f0;
+  --mac-chrome-gray: #e4e2dc;
+  --mac-border-dark: #73777d;
+  --mac-border-light: #ffffff;
+  --mac-shadow: 0 12px 28px rgba(34, 49, 63, 0.22), 0 2px 6px rgba(0, 0, 0, 0.12);
+  --text-primary: #5b6066;
+  --text-secondary: #70767c;
+  --text-muted: #858a90;
+
+  /* La galería mantiene su propio espacio gráfico configurable. */
+  --gallery-art-image: none;
+
+  /* Acentos Y2K japoneses & Scrapbook */
+  --accent-pink: #f49ac2;
+  --accent-pink-soft: #fde8f1;
+  --accent-blue: #89c4f4;
+  --accent-olive: #9ab06b;
+  --accent-burgundy: #9b3b48;
+  --accent-butter: #f7d96f;
+  --accent-cream: #fcfbf7;
+
+  /* Chat Kawaii (Ref. 6) */
+  --chat-bg: #f7f6fa;
+  --chat-dot: #c8c6d4;
+  --chat-bubble-bg: #ffffff;
+  --chat-bubble-border: #8e8ca0;
+
+  /* Windows Live Messenger Toast (Ref. 5) */
+  --wlm-top: #e8f3fc;
+  --wlm-bottom: #bdd9f2;
+  --wlm-border: #6893b8;
+
+  /* Tipografías */
+  --font-ui: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+  --font-pixel: 'VT323', 'Silkscreen', monospace;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-serif-cutout: Georgia, 'Times New Roman', serif;
+}

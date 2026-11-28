@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mac OS Y2K — Personal Love Desktop</title>
+  <!-- Tipografías Google Fonts: Retro Mac / Y2K / Pixel / Japonesa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=VT323&display=swap" rel="stylesheet" />
+
+  <!-- Hojas de estilo separadas por responsabilidad -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/desktop.css" />
+  <link rel="stylesheet" href="css/windows.css" />
+  <link rel="stylesheet" href="css/gallery.css" />
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/player.css" />
+  <link rel="stylesheet" href="css/notifications.css" />
+</head>
+<body>
+  <!-- =========================================================
+       BARRA DE MENÚ SUPERIOR (Estilo Classic Mac OS + Y2K Status)
+       ========================================================= -->
+  <header class="mac-menubar" id="mac-menubar">
+    <div class="menubar-left">
+      <img class="mac-apple-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+      <span class="menu-item active">Finder</span>
+      <span class="menu-item" data-action="open-window" data-target="win-gallery">Photos</span>
+      <span class="menu-item" data-action="open-window" data-target="win-chat">Messenger</span>
+      <span class="menu-item" data-action="trigger-notif">Ping</span>
+      <span class="menu-item" data-action="reset-layout">Ordenar</span>
+    </div>
+    <div class="menubar-right">
+      <span class="status-pill">かわ (Online)</span>
+      <img class="status-volume-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" title="Volumen" />
+      <span title="Batería">61%</span>
+      <span class="status-clock" id="menubar-clock">21:44</span>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       LIENZO PRINCIPAL DEL ESCRITORIO INTERACTIVO
+       ========================================================= -->
+  <main class="desktop-canvas" id="desktop-canvas">
+    <img class="desktop-wallpaper" id="desktop-wallpaper" src="./assets/wallpapers/1.png" alt="" />
+
+    <!-- Stickers personalizados y globos de texto sobre el fondo -->
+    <div class="decor-layer" id="decor-layer">
+      <img class="desktop-sticker desktop-sticker-one" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+      <img class="desktop-sticker desktop-sticker-two" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+      <img class="desktop-sticker desktop-sticker-three" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+      <div class="desktop-text-bubble desktop-bubble-one">online for you</div>
+      <div class="desktop-text-bubble desktop-bubble-two bubble-tail-right">miss you</div>
+      <div class="desktop-text-bubble desktop-bubble-three">you + me</div>
+      <div class="desktop-text-bubble desktop-bubble-four bubble-tail-right">thinking of you</div>
+      <div class="desktop-text-bubble desktop-bubble-five">love is online</div>
+    </div>
+
+    <!-- =========================================================
+         ICONOS Y CARPETAS DEL ESCRITORIO (Estilo Classic Mac)
+         ========================================================= -->
+    <section class="desktop-icons" aria-label="Accesos directos del escritorio">
+      <button class="desktop-icon" data-open="win-gallery" type="button">
+        <span class="icon-art icon-gallery" aria-hidden="true"><img src="./assets/icons/camara.png" alt="" srcset=""></span>
+        <span class="icon-label">Fotos</span>
+      </button>
+
+      <button class="desktop-icon" data-open="win-chat" type="button">
+        <span class="icon-art icon-chat" aria-hidden="true"><img src="./assets/icons/chat.png" alt="" /></span>
+        <span class="icon-label">Chat</span>
+      </button>
+
+      <button class="desktop-icon" id="icon-secret-note" type="button">
+        <span class="icon-art icon-note" aria-hidden="true"><img src="./assets/icons/mensaje.png" alt="" /></span>
+        <span class="icon-label">Nota secreta.txt</span>
+      </button>
+
+      <button class="desktop-icon" id="icon-airdrop" type="button">
+        <span class="icon-art icon-airdrop" aria-hidden="true"><img src="./assets/icons/musica.png" alt="" /></span>
+        <span class="icon-label">Música</span>
+      </button>
+    </section>
+
+    <!-- =========================================================
+         1. REPRODUCTOR MUSICAL PERMANENTE (Esquina Superior Derecha - Ref. 4)
+         ========================================================= -->
+    <aside class="music-player-widget" id="music-player" aria-label="Reproductor musical permanente">
+      <div class="vinyl-disc-wrapper" id="vinyl-disc">
+        <img class="vinyl-cover-slot" id="player-cover" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+      </div>
+      <div class="player-pill-body">
+        <div class="player-top-row">
+          <div class="track-meta">
+            <h2 class="track-title" id="player-title">Supercut</h2>
+            <p class="track-artist" id="player-artist">Lorde</p>
+          </div>
+          <button class="player-mute-btn" id="player-mute-btn" title="Silenciar / Activar sonido" aria-label="Silenciar / Activar sonido" type="button">
+            <img class="player-control-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+          </button>
+        </div>
+        <div class="player-progress-bar" id="player-progress-bar" title="Progreso de pista">
+          <div class="player-progress-fill" id="player-progress-fill" style="width: 34%;"></div>
+        </div>
+        <div class="player-controls-row">
+          <button class="ctrl-btn" id="btn-prev-track" title="Anterior" aria-label="Pista anterior" type="button">
+            <img class="player-control-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+          </button>
+          <button class="ctrl-btn play-pause-btn" id="btn-play-pause" title="Reproducir" aria-label="Reproducir" type="button">
+            <img class="player-control-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+          </button>
+          <button class="ctrl-btn next-circle-btn" id="btn-next-track" title="Siguiente" aria-label="Siguiente pista" type="button">
+            <img class="player-control-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
+          </button>
+        </div>
+      </div>
+      <!-- Elemento <audio> preparado para conectar archivos locales en assets/music/ -->
+      <audio id="audio-engine" preload="metadata"></audio>
+    </aside>
+
+    <!-- =========================================================
+         2. VENTANA FLOTANTE: GALERÍA CON ESPACIO PERSONALIZABLE
+         ========================================================= -->
+    <section class="mac-window window-gallery" id="win-gallery" style="top: 56px; left: 135px; z-index: 20;" aria-label="Ventana de fotografías">
+      <div class="window-titlebar" data-drag-handle>
+        <div class="mac-traffic-lights">
+          <button class="traffic-btn close" data-close="win-gallery" title="Cerrar ventana" type="button"></button>
+          <button class="traffic-btn minimize" data-minimize="win-gallery" title="Minimizar" type="button"></button>
+          <button class="traffic-btn zoom" data-zoom="win-gallery" title="Ampliar ventana" aria-label="Ampliar ventana" type="button"></button>
+        </div>
+        <div class="titlebar-stripes"></div>
+        <span class="window-title">Nuestra galeria</span>
+        <div class="titlebar-stripes"></div>
+      </div>
+
+      <div class="window-toolbar">
+        <button class="mac-pill-btn active" data-gallery-filter="all" type="button">Galería</button>
+        <button class="mac-pill-btn" id="btn-cycle-photo" type="button">Siguiente imagen</button>
+        <label class="mac-pill-btn upload-label" title="Probar con una foto local">
+          + Subir Foto
+          <input type="file" id="local-photo-input" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <div class="gallery-scrapbook-board" id="gallery-board" aria-label="Espacio para tu imagen">
+        <div class="sb-micro-text gallery-love-title">IM IN<br />LOVE</div>
+        <div class="sb-cutout-group gallery-top-labels">
+          <span class="cutout-tag">husband and wife</span>
+          <div class="cutout-row">
+            <span class="cutout-tag">momo and her</span>
+            <span class="cutout-tag">man</span>
+          </div>
+        </div>
+        <div class="sb-mini-chat">
+          <div class="mini-bubble">こんにちは</div>
+          <div class="mini-bubble">i love u</div>
+          <div class="mini-bubble">デートに行きましたか?</div>
+          <div class="mini-bubble">私に答えてください</div>
+        </div>
+        <div class="sb-handle">@skidibidibivel</div>
+        <div class="sb-micro-text gallery-side-title">WITH YOU<br />MY</div>
+        <div class="sb-micro-text gallery-left-title">DEAR LOVELY<br />MAN</div>
+        <div class="sb-only-lover">ONLY<br />LOVER</div>
+
+        <article class="sb-main-photo-card">
+          <div class="gallery-art-slot" aria-label="Espacio para tu fotografía">
+            <img id="sb-main-image" src="./assets/photos/nosotros_uwu.jpeg" alt="" />
+            <span class="overlay-time" id="sb-photo-time">LOVE 7:31</span>
+          </div>
+          <div class="photo-card-footer">
+            <div class="footer-headline">
+              <strong class="lime-3d-text" id="sb-headline">me him us</strong>
+              <small id="sb-subheadline">HE IS THE WORLD TO ME</small>
+            </div>
+          </div>
+        </article>
+
+        <div class="sb-right-tags">
+          <span class="cutout-tag bold-serif" id="sb-partner-name">angel</span>
+          <span class="cutout-tag">my love</span>
+        </div>
+        <div class="sb-bottom-cutouts">
+          <div class="cutout-row">
+            <span class="cutout-tag">us together forever</span>
+            <span class="cutout-number">67</span>
+          </div>
+          <span class="cutout-tag">in the world</span>
+        </div>
+        <div class="sb-micro-text gallery-bottom-title">JUST THE<br />TWO</div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. VENTANA FLOTANTE: CHAT RETRO / KAWAII (Ref. 2 y Ref. 6)
+         ========================================================= -->
+    <section class="mac-window window-chat" id="win-chat" style="top: 168px; left: 620px; z-index: 25;" aria-label="Ventana de mensajes">
+      <div class="window-titlebar" data-drag-handle>
+        <div class="mac-traffic-lights">
+          <button class="traffic-btn close" data-close="win-chat" title="Cerrar chat" type="button"></button>
+          <button class="traffic-btn minimize" data-minimize="win-chat" title="Minimizar" type="button"></button>
+          <button class="traffic-btn zoom" data-zoom="win-chat" title="Ampliar ventana" aria-label="Ampliar ventana" type="button"></button>
+        </div>
+        <div class="titlebar-stripes"></div>
+        <span class="window-title">Chat uwu</span>
+        <div class="titlebar-stripes"></div>
+      </div>
+
+      <div class="chat-kawaii-header">
+        <span class="chat-contact-name">かわ love room</span>
+      </div>
+
+      <!-- Área de mensajes con fondo de lunares sutiles (Ref. 6) -->
+      <div class="chat-messages-area" id="chat-messages">
+        <div class="chat-date-pill">21:41</div>
+        <!-- Los mensajes y tarjetas de canción compartida se renderizan desde js/data.js -->
+      </div>
+
+      <!-- Barra inferior estilo Ref. 6 con botón de compartir canción actual -->
+      <form class="chat-input-bar" id="chat-demo-form">
+        <input
+          type="text"
+          id="chat-demo-input"
+          placeholder="Sending..."
+          autocomplete="off"
+          aria-label="Escribir mensaje de demostración"
+        />
+        <button type="button" class="share-song-btn" id="btn-share-current-song" title="Compartir canción que suena ahora" aria-label="Compartir canción">
+          <svg class="chat-control-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 17V5l10-2v12" />
+            <circle cx="7" cy="17" r="3" />
+            <circle cx="17" cy="15" r="3" />
+          </svg>
+        </button>
+        <button type="submit" class="send-bow-btn" title="Enviar mensaje" aria-label="Enviar mensaje">
+          <svg class="chat-control-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 11 18-8-7 18-3-7-8-3Z" />
+            <path d="m11 14 5-5" />
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- =========================================================
+         CONTENEDOR DE NOTIFICACIONES EMERGENTES (Estilo Ref. 5 + Mac Reminder)
+         ========================================================= -->
+    <div class="notifications-stack" id="notifications-stack" aria-live="polite"></div>
+
+    <!-- =========================================================
+         DOCK INFERIOR ESTILO MAC OS X / Y2K (Ref. 3)
+         ========================================================= -->
+    <nav class="mac-dock-container" aria-label="Dock de aplicaciones">
+      <div class="mac-dock">
+        <button class="dock-item" data-open="win-gallery" title="Abrir Galería Collage" type="button">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8.5h3.2l1.5-2h6.6l1.5 2H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z" />
+            <circle cx="12" cy="13.5" r="3.2" />
+          </svg>
+        </button>
+        <button class="dock-item" data-open="win-chat" title="Abrir Chat Kawaii" type="button">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.1A8.5 8.5 0 1 1 20.5 11.5Z" />
+            <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" />
+          </svg>
+        </button>
+        <button class="dock-item" id="dock-music-focus" title="Destacar Reproductor" type="button">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 18V5l10-2v13" />
+            <circle cx="7" cy="18" r="3" />
+            <circle cx="17" cy="16" r="3" />
+          </svg>
+        </button>
+        <div class="dock-separator"></div>
+        <button class="dock-item" id="dock-spawn-notif" title="Nueva notificación MSN / Reminder" type="button">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" />
+            <path d="M10 21h4" />
+          </svg>
+        </button>
+        <button class="dock-item" id="dock-love-burst" title="Información de personalización" type="button">
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+            <circle cx="9" cy="6" r="2" />
+            <circle cx="15" cy="12" r="2" />
+            <circle cx="8" cy="18" r="2" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+  <!-- Scripts modulares por responsabilidad -->
+  <script src="js/data.js"></script>
+  <script src="js/windowManager.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
