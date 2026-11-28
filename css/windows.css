@@ -31,7 +31,8 @@
 .mac-window.is-minimized .chat-kawaii-header,
 .mac-window.is-minimized .chat-scallop-border,
 .mac-window.is-minimized .chat-messages-area,
-.mac-window.is-minimized .chat-input-bar {
+.mac-window.is-minimized .chat-input-bar,
+.mac-window.is-minimized .project-content {
   display: none;
 }
 

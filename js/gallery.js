@@ -36,10 +36,10 @@ window.GalleryModule = (() => {
     const objectUrl = URL.createObjectURL(file);
     renderPhoto({
       src: objectUrl,
-      timeLabel: "LOVE NOW",
-      headline: "me him us",
+      timeLabel: "AMOR AHORA",
+      headline: "él y yo",
       subheadline: file.name.toUpperCase(),
-      partnerName: "my love"
+      partnerName: "mi amor"
     });
   }
 

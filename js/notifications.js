@@ -36,10 +36,10 @@ window.NotificationSystem = (() => {
         </div>
         <button type="button" class="mac-rem-action"></button>
       `;
-      card.querySelector("h4").textContent = config.title || "Reminder";
+      card.querySelector("h4").textContent = config.title || "Recordatorio";
       card.querySelector("p").textContent = config.message || "";
       const button = card.querySelector(".mac-rem-action");
-      button.textContent = config.boton || "Okay";
+      button.textContent = config.boton || "Vale";
       button.addEventListener("click", () => {
         card.remove();
         config.onAction?.();
@@ -66,12 +66,12 @@ window.NotificationSystem = (() => {
           <button type="button" class="wlm-options-link"></button>
         </div>
       `;
-      card.querySelector(".wlm-brand span").textContent = config.title || "Windows Live Messenger";
+      card.querySelector(".wlm-brand span").textContent = config.title || "Mensajero";
       card.querySelector(".wlm-avatar-frame").src = config.avatar || window.DESKTOP_DATA.chatAvatars.love;
-      card.querySelector(".wlm-text strong").textContent = config.user || "My Love";
+      card.querySelector(".wlm-text strong").textContent = config.user || "Mi amor";
       card.querySelector(".wlm-text p").textContent = config.message || "";
       const link = card.querySelector(".wlm-options-link");
-      link.textContent = config.linkLabel || "Options";
+      link.textContent = config.linkLabel || "Opciones";
       card.querySelector(".wlm-close").addEventListener("click", () => card.remove());
       link.addEventListener("click", () => {
         card.remove();
@@ -131,6 +131,11 @@ window.NotificationSystem = (() => {
     spawnNotification({ ...texts().concierto, id: "concert", sticky: true });
   }
 
+  function spawnAchievement(track) {
+    const base = texts().logro || { style: "mac-reminder", title: "Logro desbloqueado ♡", message: "Nueva canción:" };
+    spawnNotification({ ...base, message: `${base.message} ${track.title} — ${track.artist}` });
+  }
+
   function init() {
     // Los navegadores exigen una interacción antes de reproducir audio.
     if (window.ScheduleModule.now().isOpen && !navigator.userActivation?.hasBeenActive) {
@@ -140,6 +145,6 @@ window.NotificationSystem = (() => {
 
   return {
     init, spawnNotification, spawnNextDemo, spawnWelcome, spawnOffHours,
-    spawnAudioPrompt, spawnConcert, dismiss, dismissGroup
+    spawnAudioPrompt, spawnConcert, spawnAchievement, dismiss, dismissGroup
   };
 })();

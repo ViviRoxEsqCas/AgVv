@@ -1,65 +1,70 @@
 {
   "burbujas": [
-    "君が好きだよ",
-    "miss you",
+    "te quiero",
+    "te extraño",
     "tú y yo ♡",
-    "月が綺麗ですね",
-    "stay by my side"
+    "qué linda luna",
+    "quédate conmigo"
   ],
   "bienvenida": {
     "style": "wlm",
-    "title": "Windows Live Messenger",
-    "user": "かわ (My Love)",
+    "title": "Mensajero",
+    "user": "Mi amor",
     "message": "Me gusta quien eres cuando amas lo que amas."
   },
   "ping": [
     {
       "style": "mac-reminder",
-      "title": "Reminder",
-      "message": "Loving what you love looks beautiful on you."
+      "title": "Recordatorio",
+      "message": "Qué bonito te ves cuando amas lo que amas.",
+      "boton": "Vale"
     },
     {
       "style": "wlm",
-      "title": "Windows Live Messenger",
-      "user": "かわ (My Love)",
-      "message": "今夜も、月が綺麗ですね。"
+      "title": "Mensajero",
+      "user": "Mi amor",
+      "message": "Esta noche también está linda la luna."
     },
     {
       "style": "mac-reminder",
-      "title": "Reminder",
-      "message": "Perdí la guerra: me enamoré primero."
+      "title": "Recordatorio",
+      "message": "Perdí la guerra: me enamoré primero.",
+      "boton": "Vale"
     },
     {
       "style": "wlm",
-      "title": "Windows Live Messenger",
-      "user": "かわ (My Love)",
-      "message": "I want to know every side of you."
+      "title": "Mensajero",
+      "user": "Mi amor",
+      "message": "Quiero conocer cada una de tus facetas."
     },
     {
       "style": "mac-reminder",
-      "title": "リマインダー",
-      "message": "君の隣が、僕の帰る場所。"
+      "title": "Recordatorio",
+      "message": "A tu lado está el lugar al que vuelvo.",
+      "boton": "Vale"
     },
     {
       "style": "wlm",
-      "title": "Windows Live Messenger",
-      "user": "かわ (My Love)",
+      "title": "Mensajero",
+      "user": "Mi amor",
       "message": "Contigo, hasta un día cualquiera es una cita."
     }
   ],
   "nota": {
     "style": "mac-reminder",
-    "title": "secret_note.txt",
-    "message": "好きなものを好きでいる君が、好き。"
+    "title": "nota_secreta.txt",
+    "message": "Me gustas tú, que no escondes lo que te gusta.",
+    "boton": "Vale"
   },
   "personalizar": {
     "style": "mac-reminder",
     "title": "♡",
-    "message": "Even the quiet side of you is my favorite."
+    "message": "Hasta tu lado más callado es mi favorito.",
+    "boton": "Vale"
   },
   "fueraDeHorario": {
     "style": "mac-reminder",
-    "title": "かわ love room",
+    "title": "Sala de nuestro amor",
     "message": "No es hora de hablar, pero ya que estás aquí, escucha esto",
     "boton": "Escuchar"
   },
@@ -72,6 +77,21 @@
   "concierto": {
     "style": "mac-reminder",
     "title": "Para ti ♡",
-    "message": "No te pongas mal por no haber podido ir al concierto de tu banda favorita. Hoy Airbag sonó entero aquí, solo para ti."
+    "message": "No te pongas mal por no haber podido ir al concierto de tu banda favorita. Hoy Airbag sonó entero aquí, solo para ti.",
+    "boton": "Vale"
+  },
+  "logro": {
+    "style": "mac-reminder",
+    "title": "Logro desbloqueado ♡",
+    "message": "Nueva canción:",
+    "boton": "Vale"
+  },
+  "cancionBloqueada": {
+    "titulo": "Canción bloqueada",
+    "artista": "Descúbrela en el chat"
+  },
+  "nombres": {
+    "love": "Amor",
+    "me": "Yo"
   }
 }

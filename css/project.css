@@ -1,0 +1,59 @@
+.window-project {
+  width: min(350px, calc(100vw - 24px));
+}
+
+.project-content {
+  padding: 18px 20px 20px;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(244, 114, 182, 0.08) 1px, transparent 1.5px),
+    #fffdfd;
+  background-size: 18px 18px;
+  text-align: center;
+}
+
+.project-eyebrow {
+  color: #a56d89;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.project-content h2 {
+  margin-top: 8px;
+  color: #725e71;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+}
+
+.project-status {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 9px;
+  border: 1px solid #e8b6cf;
+  border-radius: 999px;
+  background: #fff3f8;
+  color: #9c6682;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.project-message {
+  margin: 11px 0 15px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.project-image-slot {
+  display: grid;
+  min-height: 135px;
+  place-items: center;
+  border: 1.5px dashed #d7a9c0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #a77c91;
+  font-size: 11px;
+}

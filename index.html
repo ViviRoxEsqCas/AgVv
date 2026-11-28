@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mac OS Y2K — Personal Love Desktop</title>
+  <title>Escritorio de amor</title>
   <!-- Tipografías Google Fonts: Retro Mac / Y2K / Pixel / Japonesa -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/x-icon" href="./assets/stickers/bb3.png">
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=VT323&display=swap" rel="stylesheet" />
 
   <!-- Hojas de estilo separadas por responsabilidad -->
@@ -15,6 +16,7 @@
   <link rel="stylesheet" href="css/windows.css" />
   <link rel="stylesheet" href="css/gallery.css" />
   <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="css/project.css" />
   <link rel="stylesheet" href="css/player.css" />
   <link rel="stylesheet" href="css/notifications.css" />
 </head>
@@ -25,14 +27,15 @@
   <header class="mac-menubar" id="mac-menubar">
     <div class="menubar-left">
       <img class="mac-apple-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
-      <span class="menu-item active">Finder</span>
-      <span class="menu-item" data-action="open-window" data-target="win-gallery">Photos</span>
-      <span class="menu-item" data-action="open-window" data-target="win-chat">Messenger</span>
-      <span class="menu-item" data-action="trigger-notif">Ping</span>
+      <span class="menu-item active">Inicio</span>
+      <span class="menu-item" data-action="open-window" data-target="win-gallery">Fotos</span>
+      <span class="menu-item" data-action="open-window" data-target="win-chat">Mensajes</span>
+      <span class="menu-item" data-action="open-window" data-target="win-project">Proyecto</span>
+      <span class="menu-item" data-action="trigger-notif">Zumbido</span>
       <span class="menu-item" data-action="reset-layout">Ordenar</span>
     </div>
     <div class="menubar-right">
-      <span class="status-pill">かわ (Online)</span>
+      <span class="status-pill">Amor (en línea)</span>
       <img class="status-volume-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" title="Volumen" />
       <span title="Batería">61%</span>
       <span class="status-clock" id="menubar-clock">21:44</span>
@@ -47,14 +50,14 @@
 
     <!-- Stickers personalizados y globos de texto sobre el fondo -->
     <div class="decor-layer" id="decor-layer">
-      <img class="desktop-sticker desktop-sticker-one" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
-      <img class="desktop-sticker desktop-sticker-two" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
-      <img class="desktop-sticker desktop-sticker-three" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
-      <div class="desktop-text-bubble desktop-bubble-one">online for you</div>
-      <div class="desktop-text-bubble desktop-bubble-two bubble-tail-right">miss you</div>
-      <div class="desktop-text-bubble desktop-bubble-three">you + me</div>
-      <div class="desktop-text-bubble desktop-bubble-four bubble-tail-right">thinking of you</div>
-      <div class="desktop-text-bubble desktop-bubble-five">love is online</div>
+      <img class="desktop-sticker desktop-sticker-one" src="./assets/stickers/bb1.png" alt="" />
+      <img class="desktop-sticker desktop-sticker-two" src="./assets/stickers/bb2.png" alt="" />
+      <img class="desktop-sticker desktop-sticker-three" src="./assets/stickers/bb3.png" alt="" />
+      <div class="desktop-text-bubble desktop-bubble-one">te quiero</div>
+      <div class="desktop-text-bubble desktop-bubble-two bubble-tail-right">te extraño</div>
+      <div class="desktop-text-bubble desktop-bubble-three">tú y yo ♡</div>
+      <div class="desktop-text-bubble desktop-bubble-four bubble-tail-right">qué linda luna</div>
+      <div class="desktop-text-bubble desktop-bubble-five">quédate conmigo</div>
     </div>
 
     <!-- =========================================================
@@ -71,6 +74,11 @@
         <span class="icon-label">Chat</span>
       </button>
 
+      <button class="desktop-icon" data-open="win-project" type="button">
+        <span class="icon-art icon-note" aria-hidden="true"><img src="./assets/icons/proy.png" alt="" /></span>
+        <span class="icon-label">Proyecto</span>
+      </button>
+
       <button class="desktop-icon" id="icon-secret-note" type="button">
         <span class="icon-art icon-note" aria-hidden="true"><img src="./assets/icons/mensaje.png" alt="" /></span>
         <span class="icon-label">Nota secreta.txt</span>
@@ -83,6 +91,32 @@
     </section>
 
     <!-- =========================================================
+         AVISO: PEQUEÑO PROYECTO EN DESARROLLO
+         ========================================================= -->
+    <section class="mac-window window-project is-closed" id="win-project" style="top: 330px; left: 370px; z-index: 18;" aria-label="Aviso de pequeño proyecto">
+      <div class="window-titlebar" data-drag-handle>
+        <div class="mac-traffic-lights">
+          <button class="traffic-btn close" data-close="win-project" title="Cerrar ventana" type="button"></button>
+          <button class="traffic-btn minimize" data-minimize="win-project" title="Minimizar" type="button"></button>
+          <button class="traffic-btn zoom" data-zoom="win-project" title="Ampliar ventana" aria-label="Ampliar ventana" type="button"></button>
+        </div>
+        <div class="titlebar-stripes"></div>
+        <span class="window-title">Un detalle para ti</span>
+        <div class="titlebar-stripes"></div>
+      </div>
+
+      <div class="project-content">
+        <p class="project-eyebrow">HECHO CON MUCHO AMOR ♡</p>
+        <h2>PEQUEÑO PROYECTO</h2>
+        <p class="project-status">EN DESARROLLO</p>
+        <p class="project-message">Estoy preparando este pequeño proyecto con mucho cariño. ¡Espero que te guste, amor! ♡</p>
+        <div class="project-image-slot" role="img" aria-label="Espacio reservado para añadir una imagen">
+          <span><img src="./assets/photos/arte.jpg" alt="" srcset=""></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          1. REPRODUCTOR MUSICAL PERMANENTE (Esquina Superior Derecha - Ref. 4)
          ========================================================= -->
     <aside class="music-player-widget" id="music-player" aria-label="Reproductor musical permanente">
@@ -92,8 +126,8 @@
       <div class="player-pill-body">
         <div class="player-top-row">
           <div class="track-meta">
-            <h2 class="track-title" id="player-title">Supercut</h2>
-            <p class="track-artist" id="player-artist">Lorde</p>
+            <h2 class="track-title" id="player-title">Canción bloqueada</h2>
+            <p class="track-artist" id="player-artist">Descúbrela en el chat</p>
           </div>
           <button class="player-mute-btn" id="player-mute-btn" title="Silenciar / Activar sonido" aria-label="Silenciar / Activar sonido" type="button">
             <img class="player-control-icon" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
@@ -129,7 +163,7 @@
           <button class="traffic-btn zoom" data-zoom="win-gallery" title="Ampliar ventana" aria-label="Ampliar ventana" type="button"></button>
         </div>
         <div class="titlebar-stripes"></div>
-        <span class="window-title">Nuestra galeria</span>
+        <span class="window-title">Nuestra galería</span>
         <div class="titlebar-stripes"></div>
       </div>
 
@@ -143,50 +177,50 @@
       </div>
 
       <div class="gallery-scrapbook-board" id="gallery-board" aria-label="Espacio para tu imagen">
-        <div class="sb-micro-text gallery-love-title">IM IN<br />LOVE</div>
+        <div class="sb-micro-text gallery-love-title">CON<br />AMOR</div>
         <div class="sb-cutout-group gallery-top-labels">
-          <span class="cutout-tag">husband and wife</span>
+          <span class="cutout-tag">tilin y tilina</span>
           <div class="cutout-row">
-            <span class="cutout-tag">momo and her</span>
-            <span class="cutout-tag">man</span>
+            <span class="cutout-tag">esquivel y su</span>
+            <span class="cutout-tag">escobar</span>
           </div>
         </div>
         <div class="sb-mini-chat">
-          <div class="mini-bubble">こんにちは</div>
-          <div class="mini-bubble">i love u</div>
-          <div class="mini-bubble">デートに行きましたか?</div>
-          <div class="mini-bubble">私に答えてください</div>
+          <div class="mini-bubble">hola</div>
+          <div class="mini-bubble">te amo</div>
+          <div class="mini-bubble">¿te fuiste a dormir?</div>
+          <div class="mini-bubble">respóndeme</div>
         </div>
         <div class="sb-handle">@skidibidibivel</div>
-        <div class="sb-micro-text gallery-side-title">WITH YOU<br />MY</div>
-        <div class="sb-micro-text gallery-left-title">DEAR LOVELY<br />MAN</div>
-        <div class="sb-only-lover">ONLY<br />LOVER</div>
+        <div class="sb-micro-text gallery-side-title">CONTIGO<br />MI</div>
+        <div class="sb-micro-text gallery-left-title">QUERIDO<br />CABALLERO</div>
+        <div class="sb-only-lover">CARIÑO<br />MIO</div>
 
         <article class="sb-main-photo-card">
           <div class="gallery-art-slot" aria-label="Espacio para tu fotografía">
             <img id="sb-main-image" src="./assets/photos/nosotros_uwu.jpeg" alt="" />
-            <span class="overlay-time" id="sb-photo-time">LOVE 7:31</span>
+            <span class="overlay-time" id="sb-photo-time">AMOR 7:31</span>
           </div>
           <div class="photo-card-footer">
             <div class="footer-headline">
-              <strong class="lime-3d-text" id="sb-headline">me him us</strong>
-              <small id="sb-subheadline">HE IS THE WORLD TO ME</small>
+              <strong class="lime-3d-text" id="sb-headline">nosotros uwu</strong>
+              <small id="sb-subheadline">ERES MI BB</small>
             </div>
           </div>
         </article>
 
         <div class="sb-right-tags">
-          <span class="cutout-tag bold-serif" id="sb-partner-name">angel</span>
-          <span class="cutout-tag">my love</span>
+          <span class="cutout-tag bold-serif" id="sb-partner-name">ángel</span>
+          <span class="cutout-tag">mi amor</span>
         </div>
         <div class="sb-bottom-cutouts">
           <div class="cutout-row">
-            <span class="cutout-tag">us together forever</span>
+            <span class="cutout-tag">juntos porque chi</span>
             <span class="cutout-number">67</span>
           </div>
-          <span class="cutout-tag">in the world</span>
+          <span class="cutout-tag">en el mundo</span>
         </div>
-        <div class="sb-micro-text gallery-bottom-title">JUST THE<br />TWO</div>
+        <div class="sb-micro-text gallery-bottom-title">SOLO<br />LOS DOS</div>
       </div>
     </section>
 
@@ -206,7 +240,7 @@
       </div>
 
       <div class="chat-kawaii-header">
-        <span class="chat-contact-name">かわ love room</span>
+        <span class="chat-contact-name">Sala de nuestro amor</span>
       </div>
 
       <!-- Área de mensajes con fondo de lunares sutiles (Ref. 6) -->
@@ -216,22 +250,23 @@
       </div>
 
       <!-- Barra inferior estilo Ref. 6 con botón de compartir canción actual -->
-      <form class="chat-input-bar" id="chat-demo-form">
+      <form class="chat-input-bar" id="chat-demo-form" inert>
         <input
           type="text"
           id="chat-demo-input"
-          placeholder="Sending..."
+          placeholder="Enviando..."
           autocomplete="off"
-          aria-label="Escribir mensaje de demostración"
+          aria-label="Barra de mensajes (solo decorativa)"
+          disabled
         />
-        <button type="button" class="share-song-btn" id="btn-share-current-song" title="Compartir canción que suena ahora" aria-label="Compartir canción">
+        <button type="button" disabled class="share-song-btn" id="btn-share-current-song" title="Compartir canción que suena ahora" aria-label="Compartir canción">
           <svg class="chat-control-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M10 17V5l10-2v12" />
             <circle cx="7" cy="17" r="3" />
             <circle cx="17" cy="15" r="3" />
           </svg>
         </button>
-        <button type="submit" class="send-bow-btn" title="Enviar mensaje" aria-label="Enviar mensaje">
+        <button type="button" disabled class="send-bow-btn" title="Enviar mensaje" aria-label="Enviar mensaje">
           <svg class="chat-control-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="m3 11 18-8-7 18-3-7-8-3Z" />
             <path d="m11 14 5-5" />
@@ -250,19 +285,19 @@
          ========================================================= -->
     <nav class="mac-dock-container" aria-label="Dock de aplicaciones">
       <div class="mac-dock">
-        <button class="dock-item" data-open="win-gallery" title="Abrir Galería Collage" type="button">
+        <button class="dock-item" data-open="win-gallery" title="Abrir galería" type="button">
           <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 8.5h3.2l1.5-2h6.6l1.5 2H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z" />
             <circle cx="12" cy="13.5" r="3.2" />
           </svg>
         </button>
-        <button class="dock-item" data-open="win-chat" title="Abrir Chat Kawaii" type="button">
+        <button class="dock-item" data-open="win-chat" title="Abrir chat" type="button">
           <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.5 11.5a8.5 8.5 0 0 1-12.8 7.3L3 20l1.2-4.1A8.5 8.5 0 1 1 20.5 11.5Z" />
             <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" />
           </svg>
         </button>
-        <button class="dock-item" id="dock-music-focus" title="Destacar Reproductor" type="button">
+        <button class="dock-item" id="dock-music-focus" title="Destacar reproductor" type="button">
           <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M10 18V5l10-2v13" />
             <circle cx="7" cy="18" r="3" />
@@ -270,7 +305,7 @@
           </svg>
         </button>
         <div class="dock-separator"></div>
-        <button class="dock-item" id="dock-spawn-notif" title="Nueva notificación MSN / Reminder" type="button">
+        <button class="dock-item" id="dock-spawn-notif" title="Nueva notificación" type="button">
           <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" />
             <path d="M10 21h4" />

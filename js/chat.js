@@ -44,8 +44,27 @@ window.ChatModule = (() => {
     return el;
   }
 
+  const displayName = (sender) =>
+    window.DESKTOP_DATA.messages.nombres?.[sender] || (sender === "me" ? "Yo" : "Amor");
+
+  // El autor se toma del JSON actual, así el historial guardado refleja las ediciones.
+  function senderOf(entry) {
+    const [convId, msgId] = entry.key.split("/");
+    const msg = window.DESKTOP_DATA.conversations
+      .find(conv => conv.id === convId)?.mensajes.find(m => m.id === msgId);
+    return msg ? (msg.de === "me" ? "me" : "love") : entry.msg.sender;
+  }
+
+  // El chat es solo visual: se omite lo que se haya escrito en versiones anteriores.
+  const storyLog = () => loadState().log.filter(entry => !entry.key.startsWith("own/"));
+
+  // Canciones desbloqueadas: las que el chat ya envió.
+  const unlockedSongs = () => new Set(
+    storyLog().filter(entry => entry.msg.type === "song").map(entry => entry.msg.songId)
+  );
+
   function createMessageNode(entry) {
-    const msg = entry.msg;
+    const msg = { ...entry.msg, sender: senderOf(entry) };
     const isMe = msg.sender === "me";
     const row = createElement("div", `chat-row ${isMe ? "is-me" : "is-them"}`);
     row.dataset.key = entry.key;
@@ -53,7 +72,7 @@ window.ChatModule = (() => {
     const avatarCol = createElement("div", "chat-avatar-col");
     const avatar = createElement("img", "chat-avatar-slot");
     avatar.src = window.DESKTOP_DATA.chatAvatars[isMe ? "me" : "love"];
-    avatar.alt = isMe ? "me" : "love";
+    avatar.alt = displayName(msg.sender);
     avatarCol.append(avatar, createElement("span", "chat-timestamp", msg.time));
     row.appendChild(avatarCol);
 
@@ -66,7 +85,7 @@ window.ChatModule = (() => {
       cover.alt = "";
       const info = createElement("div", "shared-song-info");
       info.append(
-        createElement("span", "shared-song-badge", "Shared Track"),
+        createElement("span", "shared-song-badge", "Canción compartida"),
         createElement("span", "shared-song-title", track.title),
         createElement("span", "shared-song-artist", track.artist)
       );
@@ -86,7 +105,7 @@ window.ChatModule = (() => {
   function render() {
     const box = container();
     const shown = new Set([...box.querySelectorAll(".chat-row")].map(row => row.dataset.key));
-    const log = loadState().log;
+    const log = storyLog();
 
     if (!log.length) {
       if (!box.firstChild) box.appendChild(createElement("div", "chat-date-pill", window.DESKTOP_DATA.schedule.inicio));
@@ -151,12 +170,13 @@ window.ChatModule = (() => {
 
   function notify(entry) {
     const track = entry.msg.type === "song" ? findTrack(entry.msg.songId) : null;
+    const sender = senderOf(entry);
     window.NotificationSystem.spawnNotification({
       style: "wlm",
       group: "chat",
-      title: "Windows Live Messenger",
-      user: entry.msg.sender,
-      avatar: window.DESKTOP_DATA.chatAvatars[entry.msg.sender],
+      title: "Mensajero",
+      user: displayName(sender),
+      avatar: window.DESKTOP_DATA.chatAvatars[sender],
       message: track ? `♪ ${track.title} — ${track.artist}` : entry.msg.text,
       linkLabel: "Abrir chat",
       onOpen: () => {
@@ -170,6 +190,7 @@ window.ChatModule = (() => {
     const state = loadState();
     const key = `${conv.id}/${msg.id}`;
     if (state.log.some(entry => entry.key === key)) return;
+    const isNewSong = msg.cancion && !unlockedSongs().has(msg.cancion);
 
     const entry = {
       key,
@@ -189,14 +210,17 @@ window.ChatModule = (() => {
 
     render();
     if (!isVisible()) notify(entry);
-    if (msg.cancion) window.PlayerModule.playLinked(msg.cancion);
+    if (!msg.cancion) return;
+    const track = findTrack(msg.cancion);
+    if (isNewSong && track) window.NotificationSystem.spawnAchievement(track);
+    window.PlayerModule.playLinked(msg.cancion);
   }
 
   function changeAvailability(open) {
     const notifications = window.NotificationSystem;
     if (open) {
       notifications.dismiss("off-hours");
-      window.PlayerModule.useFullPlaylist();
+      window.PlayerModule.useUnlockedPlaylist();
       if (wasOpen === null) notifications.spawnWelcome();
     } else {
       window.WindowManager.closeWindow(WINDOW_ID);
@@ -213,20 +237,6 @@ window.ChatModule = (() => {
 
     const due = findDueMessage(loadState(), now);
     if (due && Date.now() - lastDeliveryAt >= typingDelay(due.msg)) deliver(due);
-  }
-
-  // Mensajes escritos desde la barra inferior: se guardan junto al historial.
-  function appendOwnMessage(msg) {
-    const now = window.ScheduleModule.now();
-    if (!now.isOpen) return;
-    const state = loadState();
-    state.log.push({
-      key: `own/${Date.now()}`,
-      night: now.night,
-      msg: { sender: "me", time: now.time, ...msg }
-    });
-    saveState(state);
-    render();
   }
 
   function init() {
@@ -246,29 +256,16 @@ window.ChatModule = (() => {
       window.NotificationSystem.dismissGroup("chat");
     });
 
-    const form = document.getElementById("chat-demo-form");
-    const input = document.getElementById("chat-demo-input");
-    form?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-      appendOwnMessage({ type: "text", text });
-      input.value = "";
-    });
-
-    document.getElementById("btn-share-current-song")?.addEventListener("click", () => {
-      const track = window.PlayerModule.getCurrentTrack().track;
-      if (track) appendOwnMessage({ type: "song", songId: track.id });
-    });
-
     // Si hay otra pestaña abierta, se refleja su progreso.
     window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY) render();
+      if (e.key !== STORAGE_KEY) return;
+      render();
+      window.PlayerModule.refresh();
     });
 
     tick();
     setInterval(tick, 1000);
   }
 
-  return { init };
+  return { init, unlockedSongs };
 })();

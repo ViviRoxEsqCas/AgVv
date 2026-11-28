@@ -30,9 +30,14 @@ window.PlayerModule = (() => {
 
   const audio = () => document.getElementById("audio-engine");
   const allTracks = () => window.DESKTOP_DATA.playlist;
-  const queue = () => useSpecial
-    ? allTracks().filter(t => window.DESKTOP_DATA.specialIds.includes(t.id))
-    : allTracks();
+  const isSpecial = (id) => window.DESKTOP_DATA.specialIds.includes(id);
+
+  // Fuera de la playlist especial solo suenan las canciones que el chat ya descubrió.
+  function queue() {
+    if (useSpecial) return allTracks().filter(t => isSpecial(t.id));
+    const unlocked = window.ChatModule.unlockedSongs();
+    return allTracks().filter(t => !isSpecial(t.id) && unlocked.has(t.id));
+  }
 
   function getCurrentTrack() {
     const index = queue().findIndex(t => t.id === currentId);
@@ -53,6 +58,10 @@ window.PlayerModule = (() => {
     // Durante el desbloqueo silencioso el botón no debe parpadear.
     const isPlaying = !audio().paused && audio().muted === isMuted;
     setButton("btn-play-pause", isPlaying ? ICONS.pause : ICONS.play, isPlaying ? "Pausar" : "Reproducir");
+    const available = queue().length;
+    document.getElementById("btn-play-pause").disabled = !currentId;
+    document.getElementById("btn-prev-track").disabled = available < 2;
+    document.getElementById("btn-next-track").disabled = available < 2;
     setButton("player-mute-btn", isMuted ? ICONS.muted : ICONS.sound, isMuted ? "Activar sonido" : "Silenciar");
     document.getElementById("player-mute-btn")?.classList.toggle("is-muted", isMuted);
   }
@@ -63,6 +72,34 @@ window.PlayerModule = (() => {
     document.getElementById("player-progress-fill").style.width = `${pct}%`;
   }
 
+  function showTrack(title, artist, cover) {
+    document.getElementById("player-title").textContent = title;
+    document.getElementById("player-artist").textContent = artist;
+    document.getElementById("player-cover").src = cover;
+  }
+
+  function showLocked() {
+    const text = window.DESKTOP_DATA.messages.cancionBloqueada || {};
+    currentId = null;
+    audio().pause();
+    audio().removeAttribute("src");
+    audio().load();
+    showTrack(text.titulo || "Canción bloqueada", text.artista || "Descúbrela en el chat",
+      allTracks()[0]?.cover || "");
+    updateProgress();
+    updateUI();
+  }
+
+  // Muestra la canción actual si sigue disponible; si no, la primera desbloqueada.
+  function refresh() {
+    const list = queue();
+    if (!list.some(t => t.id === currentId)) {
+      if (list.length) load(list[0].id);
+      else showLocked();
+    }
+    updateUI();
+  }
+
   function load(id) {
     const track = allTracks().find(t => t.id === id);
     if (!track) return false;
@@ -71,11 +108,10 @@ window.PlayerModule = (() => {
     if (id !== currentId) {
       currentId = id;
       audio().src = track.audioSrc;
-      document.getElementById("player-title").textContent = track.title;
-      document.getElementById("player-artist").textContent = track.artist;
-      document.getElementById("player-cover").src = track.cover;
+      showTrack(track.title, track.artist, track.cover);
       updateProgress();
     }
+    updateUI();
     return true;
   }
 
@@ -89,6 +125,7 @@ window.PlayerModule = (() => {
   const safePlay = () => play().catch(error => console.warn("No se pudo reproducir", error));
 
   function togglePlay() {
+    if (!currentId) return;
     linkedPlayback = false;
     if (audio().paused) safePlay();
     else audio().pause();
@@ -109,6 +146,7 @@ window.PlayerModule = (() => {
   }
 
   function playById(id) {
+    if (!window.ChatModule.unlockedSongs().has(id)) return;
     useSpecial = false;
     linkedPlayback = false;
     if (!load(id)) return;
@@ -135,8 +173,9 @@ window.PlayerModule = (() => {
     loadTrack(0, true);
   }
 
-  function useFullPlaylist() {
+  function useUnlockedPlaylist() {
     useSpecial = false;
+    refresh();
   }
 
   // La primera interacción habilita el audio (política de los navegadores).
@@ -150,13 +189,23 @@ window.PlayerModule = (() => {
     if (unlocked) return;
     unlocked = true;
     window.NotificationSystem.dismiss("enable-audio");
-    if (!player.paused || !player.src) return;
+    if (!player.paused) return;
+    // Sin canciones desbloqueadas también hay que habilitar el audio (iPhone).
+    const borrowed = !currentId;
+    if (borrowed) {
+      if (!allTracks().length) return;
+      player.src = allTracks()[0].audioSrc;
+    }
     const source = player.src;
     player.muted = true;
     player.play().then(() => {
       if (player.src === source && player.muted && !isMuted) {
         player.pause();
         player.currentTime = 0;
+      }
+      if (borrowed && !currentId) {
+        player.removeAttribute("src");
+        player.load();
       }
       player.muted = isMuted;
       updateUI();
@@ -227,9 +276,8 @@ window.PlayerModule = (() => {
     document.addEventListener("click", unlock);
     document.addEventListener("keydown", unlock);
 
-    if (allTracks().length) load(allTracks()[0].id);
-    updateUI();
+    refresh();
   }
 
-  return { init, loadTrack, togglePlay, getCurrentTrack, playById, playLinked, playSpecial, useFullPlaylist };
+  return { init, loadTrack, togglePlay, getCurrentTrack, playById, playLinked, playSpecial, useUnlockedPlaylist, refresh };
 })();
