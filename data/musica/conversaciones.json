@@ -1,0 +1,32 @@
+{
+  "canciones": [
+    {
+      "id": "esta-noche",
+      "titulo": "Esta Noche",
+      "artista": "Airbag",
+      "archivo": "assets/musica/conversaciones/AIRBAG/EstaNoche_AIRBAG.mp3",
+      "portada": "assets/music/AIRBAG.png"
+    },
+    {
+      "id": "extranas-intenciones",
+      "titulo": "Extrañas Intenciones",
+      "artista": "Airbag",
+      "archivo": "assets/musica/conversaciones/AIRBAG/ExtranasIntenciones_AIRBAG.mp3",
+      "portada": "assets/music/AIRBAG.png"
+    },
+    {
+      "id": "noches-de-insomnio",
+      "titulo": "Noches de Insomnio",
+      "artista": "Airbag",
+      "archivo": "assets/musica/conversaciones/AIRBAG/NochesDeInsomnio_AIRBAG.mp3",
+      "portada": "assets/music/AIRBAG.png"
+    },
+    {
+      "id": "cuchillos-guantanamera",
+      "titulo": "Cuchillos Guantanamera",
+      "artista": "Airbag",
+      "archivo": "assets/musica/conversaciones/AIRBAG/CuchillosGuantanamera_AIRBAG.mp3",
+      "portada": "assets/music/AIRBAG.png"
+    }
+  ]
+}

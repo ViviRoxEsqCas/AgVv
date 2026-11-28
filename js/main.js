@@ -3,13 +3,26 @@
  * INICIALIZADOR PRINCIPAL DEL ESCRITORIO Y2K
  * ============================================================================
  */
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  // 0. Cargar el contenido editable de data/
+  try {
+    await window.loadDesktopData();
+  } catch (error) {
+    console.error("No se pudo cargar data/. Abre el proyecto desde un servidor web.", error);
+  }
+
+  document.querySelectorAll(".desktop-text-bubble").forEach((bubble, i) => {
+    const text = window.DESKTOP_DATA.messages.burbujas?.[i];
+    if (text) bubble.textContent = text;
+  });
+
   // 1. Inicializar módulos principales
   window.WindowManager.init();
   window.GalleryModule.init();
-  window.ChatModule.init();
   window.PlayerModule.init();
   window.NotificationSystem.init();
+  window.ChatModule.init();
+  window.WallpaperModule.init();
 
   // 2. Reloj en vivo de la barra de menú Mac
   const clockEl = document.getElementById("menubar-clock");
@@ -41,31 +54,22 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("dock-love-burst")?.addEventListener("click", () => {
-    window.NotificationSystem.spawnNotification({
-      style: "mac-reminder",
-      title: "Espacio personalizable",
-      message: "Reemplaza los src transparentes por tus imágenes en index.html, js/chat.js y js/notifications.js."
-    });
+    window.NotificationSystem.spawnNotification(window.DESKTOP_DATA.messages.personalizar);
   });
 
-  document.getElementById("dock-music-focus")?.addEventListener("click", () => {
+  function highlightPlayer() {
     const player = document.getElementById("music-player");
     if (!player) return;
     player.classList.add("pulse-highlight");
     setTimeout(() => player.classList.remove("pulse-highlight"), 400);
-  });
+  }
+
+  document.getElementById("dock-music-focus")?.addEventListener("click", highlightPlayer);
 
   // 4. Iconos especiales del escritorio
   document.getElementById("icon-secret-note")?.addEventListener("click", () => {
-    window.NotificationSystem.spawnNotification({
-      style: "mac-reminder",
-      title: "secret_note.txt",
-      message: "Hecho para guardar recuerdos y canciones."
-    });
+    window.NotificationSystem.spawnNotification(window.DESKTOP_DATA.messages.nota);
   });
 
-  document.getElementById("icon-airdrop")?.addEventListener("click", () => {
-    window.WindowManager.openWindow("win-gallery");
-    window.GalleryModule.nextPhoto();
-  });
+  document.getElementById("icon-airdrop")?.addEventListener("click", highlightPlayer);
 });

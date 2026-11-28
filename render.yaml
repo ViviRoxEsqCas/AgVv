@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: agvv
+    runtime: static
+    buildCommand: echo "sitio estatico, sin build"
+    staticPublishPath: .
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /data/*
+        name: Cache-Control
+        value: no-cache

@@ -1,0 +1,11 @@
+{
+  "zonaHoraria": "America/La_Paz",
+  "inicio": "20:00",
+  "fin": "03:00",
+  "conversaciones": [
+    "001-la-hora-amarilla.json",
+    "002-cartas-sin-sello.json",
+    "003-noche-estrellada.json",
+    "004-girasoles.json"
+  ]
+}

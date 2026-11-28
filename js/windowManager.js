@@ -7,6 +7,10 @@ window.WindowManager = (() => {
   let highestZ = 30;
   const initialPositions = new Map();
   const restorePositions = new Map();
+  const guards = new Map(); // condiciones para poder abrir una ventana
+
+  const canOpen = (id) => !guards.has(id) || guards.get(id)();
+  const announceShown = (winEl) => winEl.dispatchEvent(new CustomEvent("window:shown"));
 
   function focusWindow(winEl) {
     if (!winEl) return;
@@ -18,9 +22,11 @@ window.WindowManager = (() => {
 
   function openWindow(id) {
     const winEl = document.getElementById(id);
-    if (!winEl) return;
+    if (!winEl || !canOpen(id)) return;
+    const wasHidden = winEl.classList.contains("is-closed") || winEl.classList.contains("is-minimized");
     winEl.classList.remove("is-closed", "is-minimized");
     focusWindow(winEl);
+    if (wasHidden) announceShown(winEl);
   }
 
   function closeWindow(id) {
@@ -34,6 +40,7 @@ window.WindowManager = (() => {
     if (!winEl) return;
     winEl.classList.toggle("is-minimized");
     focusWindow(winEl);
+    if (!winEl.classList.contains("is-minimized")) announceShown(winEl);
   }
 
   function toggleMaximize(id) {
@@ -75,7 +82,7 @@ window.WindowManager = (() => {
       const winEl = document.getElementById(id);
       if (winEl) {
         Object.assign(winEl.style, pos);
-        winEl.classList.remove("is-closed", "is-minimized");
+        if (canOpen(id)) winEl.classList.remove("is-closed", "is-minimized");
         winEl.classList.remove("is-maximized");
         restorePositions.delete(id);
       }
@@ -167,5 +174,7 @@ window.WindowManager = (() => {
     });
   }
 
-  return { init, openWindow, closeWindow, focusWindow, resetLayout };
+  const setGuard = (id, guard) => guards.set(id, guard);
+
+  return { init, setGuard, openWindow, closeWindow, focusWindow, resetLayout };
 })();

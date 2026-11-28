@@ -1,0 +1,102 @@
+{
+  "id": "003-noche-estrellada",
+  "titulo": "Mientras no llega el sueño",
+  "mensajes": [
+    {
+      "id": "m01",
+      "hora": "21:04",
+      "de": "love",
+      "texto": "No voy a poder dormir. Mi cabeza abrió un juicio y no me dicen de qué se me acusa."
+    },
+    {
+      "id": "m02",
+      "hora": "21:06",
+      "de": "me",
+      "texto": "Declaro a tu favor. Testigo número uno: yo."
+    },
+    {
+      "id": "m03",
+      "hora": "21:09",
+      "de": "love",
+      "texto": "¿Y qué vas a decir?"
+    },
+    {
+      "id": "m04",
+      "hora": "21:13",
+      "de": "me",
+      "texto": "Que eres de las personas que miran dos veces. Eso no puede ser delito."
+    },
+    {
+      "id": "m05",
+      "hora": "22:20",
+      "de": "me",
+      "texto": "Salí un momento. Las estrellas hoy parecen pinceladas gordas, como si alguien tuviera prisa por quererlas."
+    },
+    {
+      "id": "m06",
+      "hora": "22:37",
+      "de": "love",
+      "texto": "Tú ves remolinos donde yo veo puntos."
+    },
+    {
+      "id": "m07",
+      "hora": "22:39",
+      "de": "me",
+      "texto": "Quédate cerca y te presto los remolinos."
+    },
+    {
+      "id": "m08",
+      "hora": "23:58",
+      "de": "love",
+      "texto": "Para las horas en que nadie más está despierto."
+    },
+    {
+      "id": "m09",
+      "hora": "23:59",
+      "de": "love",
+      "cancion": "noches-de-insomnio"
+    },
+    {
+      "id": "m10",
+      "hora": "00:07",
+      "de": "me",
+      "texto": "El insomnio con compañía ya no es el mismo animal."
+    },
+    {
+      "id": "m11",
+      "hora": "00:09",
+      "de": "me",
+      "texto": "¿Sabes qué pienso del amor? Que trabaja como un campesino: despacio, con las manos, sin garantía de cosecha."
+    },
+    {
+      "id": "m12",
+      "hora": "00:27",
+      "de": "love",
+      "texto": "Pienso que es la única responsabilidad que no quiero que me quiten."
+    },
+    {
+      "id": "m13",
+      "hora": "00:30",
+      "de": "love",
+      "texto": "Pesa, sí. Pero es un peso que me mantiene en el suelo."
+    },
+    {
+      "id": "m14",
+      "hora": "01:48",
+      "de": "me",
+      "texto": "El juicio se suspende hasta nuevo aviso. El jurado tiene sueño."
+    },
+    {
+      "id": "m15",
+      "hora": "01:52",
+      "de": "love",
+      "texto": "Absuelto por cansancio. Gracias por quedarte."
+    },
+    {
+      "id": "m16",
+      "hora": "01:53",
+      "de": "me",
+      "texto": "Siempre que haya noche ✦"
+    }
+  ]
+}

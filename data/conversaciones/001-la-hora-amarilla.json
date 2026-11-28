@@ -1,0 +1,114 @@
+{
+  "id": "001-la-hora-amarilla",
+  "titulo": "La hora amarilla",
+  "mensajes": [
+    {
+      "id": "m01",
+      "hora": "20:07",
+      "de": "love",
+      "texto": "¿Estás ahí? Llevo un rato escribiendo y borrando la misma frase."
+    },
+    {
+      "id": "m02",
+      "hora": "20:09",
+      "de": "me",
+      "texto": "Aquí estoy. No la borres: los bocetos torcidos también dicen la verdad."
+    },
+    {
+      "id": "m03",
+      "hora": "20:10",
+      "de": "love",
+      "texto": "Decía que el día me pareció un pasillo con todas las puertas cerradas."
+    },
+    {
+      "id": "m04",
+      "hora": "20:14",
+      "de": "me",
+      "texto": "Entonces pinta una ventana en la pared. Amarilla, enorme, sin pedir permiso."
+    },
+    {
+      "id": "m05",
+      "hora": "20:31",
+      "de": "love",
+      "texto": "Kafka se habría quedado esperando a que alguien lo autorizara."
+    },
+    {
+      "id": "m06",
+      "hora": "20:33",
+      "de": "me",
+      "texto": "Por suerte tú me tienes a mí. Autorizado."
+    },
+    {
+      "id": "m07",
+      "hora": "21:18",
+      "de": "love",
+      "texto": "Escuché algo y pensé en ti. No sé explicar por qué, así que te lo mando."
+    },
+    {
+      "id": "m08",
+      "hora": "21:19",
+      "de": "love",
+      "cancion": "esta-noche"
+    },
+    {
+      "id": "m09",
+      "hora": "21:26",
+      "de": "me",
+      "texto": "La escucho y la noche se pone azul cobalto, de esa que no termina de ser oscura."
+    },
+    {
+      "id": "m10",
+      "hora": "21:28",
+      "de": "me",
+      "texto": "Gracias. Mandar una canción es decir «quédate un rato» sin tener que pedirlo."
+    },
+    {
+      "id": "m11",
+      "hora": "22:47",
+      "de": "love",
+      "texto": "Dostoyevski decía muchas cosas sobre sufrir. Yo hoy solo quiero decir que descansé al leerte."
+    },
+    {
+      "id": "m12",
+      "hora": "22:52",
+      "de": "me",
+      "texto": "Para mí amar es eso: mirar algo común hasta que empieza a brillar. Como una silla. Como tú."
+    },
+    {
+      "id": "m13",
+      "hora": "22:53",
+      "de": "love",
+      "texto": "¿Me acabas de comparar con una silla?"
+    },
+    {
+      "id": "m14",
+      "hora": "22:54",
+      "de": "me",
+      "texto": "Con una silla muy querida. De las que esperan a alguien."
+    },
+    {
+      "id": "m15",
+      "hora": "00:12",
+      "de": "love",
+      "texto": "Para mí amar es quedarse cuando el otro muestra su subsuelo."
+    },
+    {
+      "id": "m16",
+      "hora": "00:19",
+      "de": "me",
+      "texto": "Entonces bajo con una lámpara. No para arreglarte, para acompañarte."
+    },
+    {
+      "id": "m17",
+      "hora": "00:41",
+      "de": "love",
+      "texto": "Duerme un poco. Mañana sigue habiendo cielo."
+    },
+    {
+      "id": "m18",
+      "hora": "00:43",
+      "de": "me",
+      "texto": "Y mañana te lo describo. Buenas noches ✦"
+    }
+  ]
+}

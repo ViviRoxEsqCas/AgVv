@@ -1,0 +1,18 @@
+{
+  "canciones": [
+    {
+      "id": "verte-de-cerca",
+      "titulo": "Verte de Cerca",
+      "artista": "Airbag",
+      "archivo": "assets/musica/especiales/AIRBAG/VerteDeCerca_AIRBAG.mp3",
+      "portada": "assets/music/AIRBAG.png"
+    },
+    {
+      "id": "nunca-lo-olvides",
+      "titulo": "Nunca Lo Olvides",
+      "artista": "Airbag",
+      "archivo": "assets/musica/especiales/AIRBAG/NuncaLoOlvides_AIRBAG.mp3",
+      "portada": "assets/music/AIRBAG.png"
+    }
+  ]
+}

@@ -2,110 +2,273 @@
  * ============================================================================
  * VENTANA DE CHAT RETRO / KAWAII (js/chat.js)
  * ============================================================================
- * Estructura preparada para conectar posteriormente mensajes programados por horario
- * o persistencia mediante `ChatModule.appendMessage(msgObject)`.
+ * Reproduce los guiones de data/conversaciones/ según el horario. Cada noche
+ * corresponde a una conversación, en el orden de index.json. El progreso se
+ * guarda en este navegador (localStorage).
  */
 window.ChatModule = (() => {
-  const emptyImageSrc = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+  const STORAGE_KEY = "agvv.chat.v1";
+  const WINDOW_ID = "win-chat";
+  let memoryState = null;
+  let lastDeliveryAt = Date.now();
+  let wasOpen = null;
 
-  function createMessageNode(msg) {
-    const row = document.createElement("div");
+  const container = () => document.getElementById("chat-messages");
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved?.log && saved?.nights) return saved;
+    } catch (_) { /* almacenamiento no disponible */ }
+    return memoryState || { log: [], nights: {} };
+  }
+
+  function saveState(state) {
+    memoryState = state;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) { /* se conserva solo mientras la página esté abierta */ }
+  }
+
+  function isVisible() {
+    const win = document.getElementById(WINDOW_ID);
+    return Boolean(win) && !win.classList.contains("is-closed") && !win.classList.contains("is-minimized");
+  }
+
+  const findTrack = (id) => window.DESKTOP_DATA.playlist.find(track => track.id === id);
+
+  function createElement(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function createMessageNode(entry) {
+    const msg = entry.msg;
     const isMe = msg.sender === "me";
-    row.className = `chat-row ${isMe ? "is-me" : "is-them"}`;
+    const row = createElement("div", `chat-row ${isMe ? "is-me" : "is-them"}`);
+    row.dataset.key = entry.key;
 
-    const avatarCol = document.createElement("div");
-    avatarCol.className = "chat-avatar-col";
-    const avatarKey = isMe ? "me" : "love";
-    const avatarSrc = window.DESKTOP_DATA?.chatAvatars?.[avatarKey] || emptyImageSrc;
-    const avatarAlt = isMe ? "Me, quien envía el mensaje" : "Love, la otra persona";
-    avatarCol.innerHTML = `
-      <img class="chat-avatar-slot" src="${avatarSrc}" alt="${avatarAlt}" />
-      <span class="chat-timestamp">${msg.time || "21:44"}</span>
-    `;
-
+    const avatarCol = createElement("div", "chat-avatar-col");
+    const avatar = createElement("img", "chat-avatar-slot");
+    avatar.src = window.DESKTOP_DATA.chatAvatars[isMe ? "me" : "love"];
+    avatar.alt = isMe ? "me" : "love";
+    avatarCol.append(avatar, createElement("span", "chat-timestamp", msg.time));
     row.appendChild(avatarCol);
 
-    if (msg.type === "song") {
-      const card = document.createElement("div");
-      card.className = "shared-song-card";
+    const track = msg.type === "song" ? findTrack(msg.songId) : null;
+    if (track) {
+      const card = createElement("div", "shared-song-card");
       card.title = "Clic para cargar en el reproductor";
-      card.innerHTML = `
-        <img class="shared-song-cover" src="${emptyImageSrc}" alt="" />
-        <div class="shared-song-info">
-          <span class="shared-song-badge">Shared Track</span>
-          <span class="shared-song-title">${msg.songTitle}</span>
-          <span class="shared-song-artist">${msg.songArtist}</span>
-        </div>
-      `;
-      card.addEventListener("click", () => {
-        if (window.PlayerModule && typeof msg.trackIndex === "number") {
-          window.PlayerModule.loadTrack(msg.trackIndex, true);
-        }
-      });
+      const cover = createElement("img", "shared-song-cover");
+      cover.src = track.cover;
+      cover.alt = "";
+      const info = createElement("div", "shared-song-info");
+      info.append(
+        createElement("span", "shared-song-badge", "Shared Track"),
+        createElement("span", "shared-song-title", track.title),
+        createElement("span", "shared-song-artist", track.artist)
+      );
+      card.append(cover, info);
+      card.addEventListener("click", () => window.PlayerModule.playById(track.id));
       row.appendChild(card);
     } else {
-      const bubble = document.createElement("div");
-      bubble.className = "chat-bubble";
-      bubble.textContent = msg.text;
-      row.appendChild(bubble);
+      row.appendChild(createElement("div", "chat-bubble", msg.text || "♪"));
     }
 
     return row;
   }
 
-  function appendMessage(msg) {
-    const container = document.getElementById("chat-messages");
-    if (!container) return;
-    const node = createMessageNode(msg);
-    container.appendChild(node);
-    container.scrollTop = container.scrollHeight;
+  const nightLabel = (night) => night.split("-").reverse().slice(0, 2).join("/");
+
+  // Añade solo lo que falta en pantalla, así nunca se duplica un mensaje.
+  function render() {
+    const box = container();
+    const shown = new Set([...box.querySelectorAll(".chat-row")].map(row => row.dataset.key));
+    const log = loadState().log;
+
+    if (!log.length) {
+      if (!box.firstChild) box.appendChild(createElement("div", "chat-date-pill", window.DESKTOP_DATA.schedule.inicio));
+      return;
+    }
+    if (!shown.size) box.innerHTML = "";
+
+    let added = false;
+    log.forEach(entry => {
+      if (shown.has(entry.key)) return;
+      const pills = box.querySelectorAll(".chat-date-pill");
+      if (pills[pills.length - 1]?.dataset.night !== entry.night) {
+        const pill = createElement("div", "chat-date-pill", nightLabel(entry.night));
+        pill.dataset.night = entry.night;
+        box.appendChild(pill);
+      }
+      box.appendChild(createMessageNode(entry));
+      added = true;
+    });
+    if (added) scrollToEnd();
+  }
+
+  function scrollToEnd() {
+    const box = container();
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function scrollToMessage(key) {
+    const box = container();
+    const row = [...box.querySelectorAll(".chat-row")].find(el => el.dataset.key === key);
+    if (!row) return;
+    box.scrollTop += row.getBoundingClientRect().top - box.getBoundingClientRect().top - 10;
+  }
+
+  // Devuelve el siguiente mensaje que ya debería haberse mostrado, o null.
+  function findDueMessage(state, now) {
+    const delivered = new Set(state.log.map(entry => entry.key));
+
+    for (const conv of window.DESKTOP_DATA.conversations) {
+      const msg = conv.mensajes.find(m => !delivered.has(`${conv.id}/${m.id}`));
+      if (!msg) continue;
+
+      let night = state.nights[conv.id];
+      if (!night) {
+        // Solo una conversación nueva por noche.
+        if (Object.values(state.nights).includes(now.night)) return null;
+        night = now.night;
+        state.nights[conv.id] = night;
+        saveState(state);
+      }
+
+      // Las noches anteriores quedan pendientes completas; la actual, según la hora.
+      const isDue = night < now.night ||
+        (night === now.night && window.ScheduleModule.offsetOf(msg.hora) <= now.offset);
+      return isDue ? { conv, msg, night } : null;
+    }
+    return null;
+  }
+
+  // Pausa natural entre mensajes pendientes, proporcional a su longitud.
+  const typingDelay = (msg) => Math.min(6500, Math.max(2500, 1800 + (msg.texto || "").length * 45));
+
+  function notify(entry) {
+    const track = entry.msg.type === "song" ? findTrack(entry.msg.songId) : null;
+    window.NotificationSystem.spawnNotification({
+      style: "wlm",
+      group: "chat",
+      title: "Windows Live Messenger",
+      user: entry.msg.sender,
+      avatar: window.DESKTOP_DATA.chatAvatars[entry.msg.sender],
+      message: track ? `♪ ${track.title} — ${track.artist}` : entry.msg.text,
+      linkLabel: "Abrir chat",
+      onOpen: () => {
+        window.WindowManager.openWindow(WINDOW_ID);
+        scrollToMessage(entry.key);
+      }
+    });
+  }
+
+  function deliver({ conv, msg, night }) {
+    const state = loadState();
+    const key = `${conv.id}/${msg.id}`;
+    if (state.log.some(entry => entry.key === key)) return;
+
+    const entry = {
+      key,
+      night,
+      msg: {
+        sender: msg.de === "me" ? "me" : "love",
+        time: msg.hora,
+        type: msg.cancion ? "song" : "text",
+        text: msg.texto,
+        songId: msg.cancion
+      }
+    };
+    state.nights[conv.id] = night;
+    state.log.push(entry);
+    saveState(state);
+    lastDeliveryAt = Date.now();
+
+    render();
+    if (!isVisible()) notify(entry);
+    if (msg.cancion) window.PlayerModule.playLinked(msg.cancion);
+  }
+
+  function changeAvailability(open) {
+    const notifications = window.NotificationSystem;
+    if (open) {
+      notifications.dismiss("off-hours");
+      window.PlayerModule.useFullPlaylist();
+      if (wasOpen === null) notifications.spawnWelcome();
+    } else {
+      window.WindowManager.closeWindow(WINDOW_ID);
+      notifications.dismissGroup("chat");
+      notifications.spawnOffHours();
+    }
+    wasOpen = open;
+  }
+
+  function tick() {
+    const now = window.ScheduleModule.now();
+    if (now.isOpen !== wasOpen) changeAvailability(now.isOpen);
+    if (!now.isOpen) return;
+
+    const due = findDueMessage(loadState(), now);
+    if (due && Date.now() - lastDeliveryAt >= typingDelay(due.msg)) deliver(due);
+  }
+
+  // Mensajes escritos desde la barra inferior: se guardan junto al historial.
+  function appendOwnMessage(msg) {
+    const now = window.ScheduleModule.now();
+    if (!now.isOpen) return;
+    const state = loadState();
+    state.log.push({
+      key: `own/${Date.now()}`,
+      night: now.night,
+      msg: { sender: "me", time: now.time, ...msg }
+    });
+    saveState(state);
+    render();
   }
 
   function init() {
-    const container = document.getElementById("chat-messages");
-    if (!container) return;
-    container.innerHTML = `<div class="chat-date-pill">21:41</div>`;
+    const box = container();
+    if (!box) return;
+    box.innerHTML = "";
+    render();
 
-    const initial = window.DESKTOP_DATA?.chatMessages || [];
-    initial.forEach(msg => appendMessage(msg));
+    // Fuera de horario la ventana no puede abrirse.
+    window.WindowManager.setGuard(WINDOW_ID, () => {
+      const open = window.ScheduleModule.now().isOpen;
+      if (!open) window.NotificationSystem.spawnOffHours();
+      return open;
+    });
+    document.getElementById(WINDOW_ID)?.addEventListener("window:shown", () => {
+      scrollToEnd();
+      window.NotificationSystem.dismissGroup("chat");
+    });
 
-    // Interacción visual de demostración para probar burbujas
     const form = document.getElementById("chat-demo-form");
     const input = document.getElementById("chat-demo-input");
-    if (form && input) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const val = input.value.trim();
-        if (!val) return;
-        const now = new Date();
-        const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-        appendMessage({
-          sender: "me",
-          time: hhmm,
-          type: "text",
-          text: val
-        });
-        input.value = "";
-      });
-    }
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      appendOwnMessage({ type: "text", text });
+      input.value = "";
+    });
 
-    // Botón para compartir la canción actualmente activa en el reproductor
-    const shareSongBtn = document.getElementById("btn-share-current-song");
-    if (shareSongBtn) {
-      shareSongBtn.addEventListener("click", () => {
-        const trackInfo = window.PlayerModule?.getCurrentTrack();
-        if (!trackInfo) return;
-        appendMessage({
-          sender: "me",
-          time: "now",
-          type: "song",
-          songTitle: trackInfo.track.title,
-          songArtist: trackInfo.track.artist,
-          trackIndex: trackInfo.index
-        });
-      });
-    }
+    document.getElementById("btn-share-current-song")?.addEventListener("click", () => {
+      const track = window.PlayerModule.getCurrentTrack().track;
+      if (track) appendOwnMessage({ type: "song", songId: track.id });
+    });
+
+    // Si hay otra pestaña abierta, se refleja su progreso.
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) render();
+    });
+
+    tick();
+    setInterval(tick, 1000);
   }
 
-  return { init, appendMessage };
+  return { init };
 })();
